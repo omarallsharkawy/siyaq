@@ -1,4 +1,4 @@
-"""Causality, padding and positional-capacity tests for custom attention."""
+"""Causality, padding, initialization, weight tying, Pre-Norm and decoding tests."""
 
 import sys
 import unittest
@@ -8,11 +8,11 @@ import torch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from models.transformer import SelfAttention, SinusoidalPositionalEncoding, Transformer
-from evaluation.decoding import greedy_decode
+from evaluation.decoding import beam_search_decode, greedy_decode
 
 
-def tiny_model():
-    return Transformer(24, 24, embed_size=16, num_layers=1, heads=4, dropout=0.0, max_length=12)
+def tiny_model(**kwargs):
+    return Transformer(24, 24, embed_size=16, num_layers=1, heads=4, dropout=0.0, max_length=12, **kwargs)
 
 
 class TransformerTests(unittest.TestCase):
@@ -81,6 +81,23 @@ class TransformerTests(unittest.TestCase):
         self.assertTrue(self.model.training)
         with self.assertRaises(ValueError):
             greedy_decode(self.model, self.source, max_new_tokens=12)
+
+    def test_prenorm_weight_tying_and_beam_search(self):
+        model = tiny_model(tie_weights=True, pre_norm=True)
+        self.assertIs(model.encoder.word_embedding.weight, model.decoder.word_embedding.weight)
+        self.assertIs(model.decoder.fc_out.weight, model.decoder.word_embedding.weight)
+        self.assertEqual(model.encoder.word_embedding.weight[0].abs().sum().item(), 0.0)
+        logits = model(self.source, self.target)
+        self.assertEqual(tuple(logits.shape), (1, 3, 24))
+        logits.square().mean().backward()
+        self.assertTrue(all(torch.isfinite(p.grad).all() for p in model.parameters() if p.grad is not None))
+        model.train()
+        with torch.no_grad():
+            model.decoder.fc_out.bias.zero_()
+            model.decoder.fc_out.bias[3] = 100
+        ids = beam_search_decode(model, self.source, beam_size=3, max_new_tokens=5)
+        self.assertEqual(ids.tolist(), [[2, 3]])
+        self.assertTrue(model.training)
 
 
 if __name__ == "__main__":

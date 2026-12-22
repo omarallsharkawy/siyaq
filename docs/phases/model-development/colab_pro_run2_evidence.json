@@ -1,0 +1,57 @@
+{
+  "experiment": "Colab Pro Pre-Norm Transformer Base (Run 2) vs Run 1 & Original SIYAQ",
+  "hardware": "Google Colab Pro — NVIDIA L4 (22 GB VRAM, bfloat16)",
+  "dataset": "Helsinki-NLP/opus-100 (ar-en, strict-cleaned, 908,949 train / 1,913 val / 1,914 test)",
+  "tokenizer": "Shared 24,000-token SentencePiece BPE (train split only)",
+  "model": {
+    "architecture": "6 Encoder + 6 Decoder, d_model=512, heads=8, FFN=2048, tie_weights=true, pre_norm=true",
+    "parameters": 56424896
+  },
+  "ablation": [
+    {
+      "run": "Original SIYAQ (RTX 3060, UN Corpus)",
+      "steps": 50000,
+      "val_nll": 6.1951,
+      "val_token_accuracy": 0.2002,
+      "test_sacrebleu_300": null,
+      "test_chrf_300": null,
+      "siyaq_7_prompts_passed": "0/7"
+    },
+    {
+      "run": "Colab Pro Run 1 (Post-Norm, 500k opus-100, 16K BPE, Noam LR)",
+      "steps": 15000,
+      "val_nll": 4.0271,
+      "val_token_accuracy": 0.2997,
+      "test_sacrebleu_300": 1.80,
+      "test_chrf_300": 17.88,
+      "length_ratio": 0.704,
+      "siyaq_7_prompts_passed": "4/7"
+    },
+    {
+      "run": "Colab Pro Run 2 (Pre-Norm, strict-cleaned 909k opus-100, 24K BPE, Cosine LR, Fixed Beam Search)",
+      "steps": 20000,
+      "val_nll": 2.2999,
+      "val_token_accuracy": 0.5549,
+      "test_sacrebleu_300": 17.47,
+      "test_chrf_300": 45.35,
+      "length_ratio": 0.944,
+      "brevity_penalty": 0.943,
+      "siyaq_7_prompts_passed": "7/7"
+    }
+  ],
+  "siyaq_7_diagnostic_prompts_run2": [
+    {"source": "Hello.", "beam": "مرحبا", "greedy": "مرحبا"},
+    {"source": "How are you?", "beam": "كيف حالك؟", "greedy": "كيف حالك؟"},
+    {"source": "Thank you.", "beam": "شكرا لك.", "greedy": "شكرا لك"},
+    {"source": "What is your name?", "beam": "ما اسمك؟", "greedy": "ما اسمك؟"},
+    {"source": "The committee approved the resolution.", "beam": "ووافقت اللجنة على القرار.", "greedy": "ووافقت اللجنة على القرار."},
+    {"source": "The meeting will begin tomorrow.", "beam": "سيبدأ الاجتماع غدا", "greedy": "سيبدأ الاجتماع غدا"},
+    {"source": "how are u", "beam": "كيف حالك؟", "greedy": "كيف حالك؟"}
+  ],
+  "live_demo_samples_run2": [
+    {"source": "Good morning, welcome to our presentation.", "beam": "صباح الخير، مرحبا بكم في عرضنا."},
+    {"source": "The Transformer architecture relies entirely on attention mechanisms.", "beam": "ويعتمد هيكل النقل العابر كليا على آليات الاهتمام."},
+    {"source": "I will go to the university tomorrow.", "beam": "سأذهب إلى الجامعة غدا"},
+    {"source": "Please send me the report before the meeting.", "beam": "رجاء أرسل لي التقرير قبل الاجتماع"}
+  ]
+}
