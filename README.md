@@ -2,7 +2,7 @@
 
 From-scratch PyTorch implementation of the Transformer architecture from [*Attention Is All You Need*](https://arxiv.org/abs/1706.03762) for **English-to-Arabic neural machine translation**, complete with explicit attention math, a memory-bounded data pipeline, a paper-to-code walkthrough, and a reproducible Google Colab Pro training workflow that achieves **7/7** on the project's diagnostic prompts and **17.47 SacreBLEU / 45.35 chrF** on held-out multi-domain test pairs.
 
-[Architecture walkthrough](notebooks/03_transformer.ipynb) · [Colab Pro notebook](colab/siyaq_colab_pro.ipynb) · [Pre-Norm results](docs/phases/model-development/colab-pro-prenorm-results.md) · [Local setup & training](docs/guides/local-training.md) · [Documentation](docs/README.md)
+[Architecture walkthrough](notebooks/03_transformer.ipynb) · [Trained weights (Hugging Face)](https://huggingface.co/rassmos/siyaq-transformer-en-ar) · [Colab Pro notebook](colab/siyaq_colab_pro.ipynb) · [Pre-Norm results](docs/phases/model-development/colab-pro-prenorm-results.md) · [Local setup & training](docs/guides/local-training.md) · [Documentation](docs/README.md)
 
 ---
 
