@@ -91,6 +91,7 @@ See the [UN corpus pipeline guide](docs/features/un-corpus/resource-efficient-pi
 3. [Build the Transformer](notebooks/03_transformer.ipynb) — explicit attention, sinusoidal positions, residuals, FFN, and curves.
 4. [Run inference](notebooks/04_inference.ipynb) — checkpoint loading, decoding, and recorded outputs.
 5. [Train on Colab Pro](colab/siyaq_colab_pro.ipynb) — end-to-end Pre-Norm Transformer Base training, Beam Search, and BLEU/chrF evaluation.
+6. [DFlash speculative decoding](colab/siyaq_dflash_colab.ipynb) — experimental 9.2M block-diffusion drafter (`100%` lossless match, `1.71x` fewer target passes, `1.61x` GPU speedup).
 
 Saved outputs are preserved in `notebooks/`; see [notebook requirements](notebooks/README.md).
 
