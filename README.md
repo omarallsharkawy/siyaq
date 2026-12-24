@@ -2,7 +2,7 @@
 
 From-scratch PyTorch implementation of the Transformer architecture from [*Attention Is All You Need*](https://arxiv.org/abs/1706.03762) for **English-to-Arabic neural machine translation**, complete with explicit attention math, a memory-bounded data pipeline, a paper-to-code walkthrough, and a reproducible Google Colab Pro training workflow that achieves **7/7** on the project's diagnostic prompts and **17.47 SacreBLEU / 45.35 chrF** on held-out multi-domain test pairs.
 
-[Architecture walkthrough](notebooks/03_transformer.ipynb) · [Colab Pro notebook](colab/siyaq_colab_pro.ipynb) · [Pre-Norm results](docs/phases/model-development/colab-pro-prenorm-results.md) · [Local setup & training](docs/guides/local-training.md) · [Documentation](docs/README.md)
+[Architecture walkthrough](notebooks/03_transformer.ipynb) · [Trained weights (Hugging Face)](https://huggingface.co/rassmos/siyaq-transformer-en-ar) · [Colab Pro notebook](colab/siyaq_colab_pro.ipynb) · [Pre-Norm results](docs/phases/model-development/colab-pro-prenorm-results.md) · [Local setup & training](docs/guides/local-training.md) · [Documentation](docs/README.md)
 
 ---
 
@@ -91,6 +91,7 @@ See the [UN corpus pipeline guide](docs/features/un-corpus/resource-efficient-pi
 3. [Build the Transformer](notebooks/03_transformer.ipynb) — explicit attention, sinusoidal positions, residuals, FFN, and curves.
 4. [Run inference](notebooks/04_inference.ipynb) — checkpoint loading, decoding, and recorded outputs.
 5. [Train on Colab Pro](colab/siyaq_colab_pro.ipynb) — end-to-end Pre-Norm Transformer Base training, Beam Search, and BLEU/chrF evaluation.
+6. [DFlash speculative decoding](colab/siyaq_dflash_colab.ipynb) — experimental 9.2M block-diffusion drafter (`100%` lossless match, `1.71x` fewer target passes, `1.61x` GPU speedup).
 
 Saved outputs are preserved in `notebooks/`; see [notebook requirements](notebooks/README.md).
 
